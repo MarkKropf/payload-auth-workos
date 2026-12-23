@@ -65,7 +65,7 @@ jobs:
 
       - name: Update npm for Trusted Publishers
         if: steps.check.outputs.should_publish == 'true'
-        run: npm install -g npm@latest
+        run: npm install -g npm@11 # npm 12 rejects the flags pnpm 9 passes through
 
       - name: Publish to npm
         if: steps.check.outputs.should_publish == 'true'
