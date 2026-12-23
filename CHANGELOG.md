@@ -3,6 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.13] - 2026-12-23
+
+### Security
+
+- Only accept a session token for the collection it was issued for. With two or more auth collections, a user of one could be accepted as the user with the same ID in another, including the admin collection. Affects every earlier version when used with more than one auth collection; upgrading is recommended. Existing sessions stay valid.
+- With `endWorkOsSessionOnSignout`, only end the WorkOS session of a user who belongs to the collection being signed out of
+
 ## [1.0.12] - 2026-01-19
 
 ### Added

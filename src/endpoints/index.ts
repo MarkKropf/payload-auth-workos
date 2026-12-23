@@ -217,7 +217,9 @@ export function createAuthEndpoints(config: AuthPluginConfig, apiPrefix: string 
           const safeRedirectPath = normalizeRedirectPath(postSignoutRedirectPath, redirectPath)
           let redirectUrl = `${baseUrl}${safeRedirectPath}`
 
-          if (config.endWorkOsSessionOnSignout && req.user) {
+          // The request can be signed in as a user of another auth collection, whose
+          // ID could match someone else's account here
+          if (config.endWorkOsSessionOnSignout && req.user?.collection === config.usersCollectionSlug) {
             // Find the user's WorkOS account to get the access token
             const accounts = await req.payload.find({
               collection: config.accountsCollectionSlug,

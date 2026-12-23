@@ -49,7 +49,9 @@ export function createWorkOSStrategy(collectionSlug: string) {
         const secretKey = new TextEncoder().encode(payload.secret)
         const { payload: jwtPayload } = await jwtVerify(token, secretKey)
 
-        if (!jwtPayload || !jwtPayload.id) {
+        // Every auth collection signs with the same secret and numbers its users
+        // separately, so a token only counts for the collection it was issued for
+        if (!jwtPayload || !jwtPayload.id || jwtPayload.collection !== collectionSlug) {
           return { user: null }
         }
 
